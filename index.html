@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Brillitos ✨</title>
+    
+    <style>
+        /* --- 🎨 ESTILOS (Colores Pastel) --- */
+        
+        :root {
+            --color-rosa: #FFD1DC; /* Rosa pastel */
+            --color-amarillo: #FFFACD; /* Amarillo pastel */
+            --color-azul: #B0E0E6; /* Azul pastel */
+            --color-blanco: #FFFFFF;
+            --color-texto: #555;
+            --color-verde-tallo: #C3E6CB; /* Verde pastel para tallos */
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            text-align: center;
+            /* Fondo con el gradiente de los colores pedidos */
+            background: linear-gradient(135deg, var(--color-amarillo), var(--color-rosa), var(--color-azul), var(--color-blanco));
+            /* Se ha eliminado 'overflow: hidden;' para permitir el scroll */
+        }
+
+        /* Contenedor principal para centrar todo */
+        .container {
+            background: var(--color-blanco);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            max-width: 600px;
+            width: 90%;
+            position: relative; 
+            z-index: 1; 
+            margin-top: 20px; /* Margen para que se vea bien al scrollear */
+            margin-bottom: 20px;
+        }
+
+        /* --- Pantalla 1: Bienvenida --- */
+        #welcome-screen h1 {
+            font-size: 2.5rem;
+            color: var(--color-texto);
+            margin-top: 0;
+        }
+
+        #action-button {
+            background-color: var(--color-rosa);
+            border: none;
+            border-radius: 30px;
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--color-texto);
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        #action-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+        }
+
+        /* --- Pantalla 2: Mensaje (oculta al inicio) --- */
+        #message-screen {
+            display: none; /* Oculto por defecto */
+        }
+
+        #bee {
+            font-size: 3rem;
+            display: block;
+            margin-bottom: 20px;
+        }
+
+        /* Animación para la abeja */
+        .buzzing {
+            animation: buzz 0.1s infinite alternate;
+        }
+
+        @keyframes buzz {
+            0% { transform: translate(-1px, -1px); }
+            100% { transform: translate(1px, 1px); }
+        }
+
+        #message-text {
+            font-size: 1.15rem;
+            color: var(--color-texto);
+            line-height: 1.6;
+            text-align: left; /* Más fácil de leer */
+            white-space: pre-wrap; /* Respeta los saltos de línea */
+            border-left: 3px solid var(--color-rosa);
+            padding-left: 15px;
+            min-height: 100px; /* Espacio para que el texto se escriba */
+            margin-bottom: 30px;
+        }
+
+        /* --- Elementos dibujados con CSS (Tulipanes y Corazones) --- */
+        #drawn-elements {
+            display: none; /* Oculto hasta que termine el texto */
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px dashed rgba(0, 0, 0, 0.1);
+            animation: fadeIn 2s ease-out; /* Animación de aparición */
+            position: relative;
+            min-height: 200px; /* Aumentado para dar más espacio y que no se amontonen */
+        }
+
+        /* Animación general de aparición */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* Estilos para el corazón CSS */
+        .heart {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            /* El color se asigna dinámicamente con clases en JS */
+            transform: rotate(-45deg);
+            opacity: 0; 
+            animation: heartBeat 1.5s infinite alternate, fadeInHeart 0.5s forwards ease-out;
+            animation-delay: var(--delay, 0s); 
+        }
+
+        .heart::before,
+        .heart::after {
+            content: "";
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            /* El color se asigna dinámicamente con clases en JS */
+            border-radius: 50%;
+        }
+
+        .heart::before {
+            top: -15px;
+            left: 0;
+        }
+
+        .heart::after {
+            left: 15px;
+            top: 0;
+        }
+
+        /* --- CLASES DE COLORES PARA CORAZONES --- */
+        .heart.pink, .heart.pink::before, .heart.pink::after { background-color: var(--color-rosa); }
+        .heart.yellow, .heart.yellow::before, .heart.yellow::after { background-color: var(--color-amarillo); }
+        .heart.blue, .heart.blue::before, .heart.blue::after { background-color: var(--color-azul); }
+        .heart.white, .heart.white::before, .heart.white::after { 
+            background-color: var(--color-blanco); 
+            border: 1px solid rgba(0,0,0,0.1); /* Borde sutil para que el blanco se vea en fondo blanco */
+        }
+
+
+        @keyframes fadeInHeart {
+            to { opacity: 1; }
+        }
+
+        @keyframes heartBeat {
+            0% { transform: scale(1) rotate(-45deg); }
+            50% { transform: scale(1.1) rotate(-45deg); }
+            100% { transform: scale(1) rotate(-45deg); }
+        }
+
+        /* Estilos básicos para el "tulipán" CSS */
+        .tulip {
+            position: absolute;
+            width: 40px;
+            height: 60px;
+            opacity: 0; 
+            animation: fadeInTulip 0.8s forwards ease-out;
+            animation-delay: var(--delay, 0s);
+        }
+
+        .tulip .stem {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 4px;
+            height: 40px;
+            background-color: var(--color-verde-tallo);
+            border-radius: 2px;
+            transform: translateX(-50%);
+        }
+
+        .tulip .petal {
+            position: absolute;
+            width: 25px;
+            height: 40px;
+            border-radius: 50% 50% 0 0; 
+            top: 0;
+        }
+
+        .tulip .petal:nth-child(2) { /* Pétalo izquierdo */
+            left: 0;
+            transform: rotate(-20deg);
+        }
+
+        .tulip .petal:nth-child(3) { /* Pétalo derecho */
+            right: 0;
+            transform: rotate(20deg);
+        }
+
+        .tulip .petal:nth-child(4) { /* Pétalo central superior */
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 45px;
+            z-index: 1;
+        }
+
+        /* --- CLASES DE COLORES PARA TULIPANES --- */
+        .tulip.pink .petal { background-color: var(--color-rosa); }
+        .tulip.yellow .petal { background-color: var(--color-amarillo); }
+        .tulip.blue .petal { background-color: var(--color-azul); }
+        .tulip.white .petal { 
+            background-color: var(--color-blanco); 
+            border: 1px solid rgba(0,0,0,0.05); /* Borde sutil para que el blanco se vea en fondo blanco */
+        }
+
+        @keyframes fadeInTulip {
+            0% {
+                opacity: 0;
+                transform: translateY(20px) scale(0.8);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <div id="welcome-screen">
+            <h1>💖Bienvenida BRILLITOS💖</h1>
+            <button id="action-button">Picar aquí linda</button>
+        </div>
+
+        <div id="message-screen">
+            <span id="bee">🐝</span>
+            <p id="message-text"></p>
+            
+            <div id="drawn-elements">
+                </div>
+        </div>
+
+    </div>
+
+    <script>
+        /* --- 🤖 LÓGICA (JavaScript) --- */
+
+        const fullMessage = "Desde que te conocí, sentí algo que nunca había sentido antes. Fue como si mi corazón te reconociera antes que mi mente, como si todo en mí supiera que contigo había una conexión especial, única, diferente. 💖\n\n" +
+                            "No sé cómo explicarlo, Brillitos, pero desde ese momento supe que ibas a ser alguien muy importante en mi vida.\n" +
+                            "Te quiero muchísimo, más de lo que a veces las palabras pueden decir. Siempre te voy a querer, sin importar el tiempo, la distancia o las circunstancias. Porque dejaste una huella profunda en mi corazón, una que nada ni nadie podrá borrar.\n" +
+                            "Eres esa persona que ilumina mis días con solo existir, la razón de muchas de mis sonrisas, y la paz que siento cuando pienso en ti.\n\n" +
+                            "Gracias por ser tú, por ser mi Brillitos, por hacerme sentir que la conexión más bonita del mundo sí puede existir. ✨\n" +
+                            "Siempre vas a tener un lugar en mi corazón, hoy y siempre. ❤️";
+
+        const typingSpeed = 50; 
+
+        const welcomeScreen = document.getElementById('welcome-screen');
+        const messageScreen = document.getElementById('message-screen');
+        const button = document.getElementById('action-button');
+        const bee = document.getElementById('bee');
+        const messageText = document.getElementById('message-text');
+        const drawnElementsContainer = document.getElementById('drawn-elements'); 
+
+        let charIndex = 0; 
+        // --- ✨ MEJORA AÑADIDA ---
+        // Array de colores para seleccionar aleatoriamente
+        const colors = ['pink', 'yellow', 'blue', 'white']; 
+        // -------------------------
+
+        button.addEventListener('click', () => {
+            welcomeScreen.style.display = 'none';
+            messageScreen.style.display = 'block';
+            bee.classList.add('buzzing');
+            typeMessage();
+        });
+
+        function typeMessage() {
+            if (charIndex < fullMessage.length) {
+                messageText.textContent += fullMessage.charAt(charIndex);
+                charIndex++;
+
+                // Esto hace que la página baje sola
+                window.scrollTo(0, document.body.scrollHeight); 
+
+                setTimeout(typeMessage, typingSpeed);
+            } else {
+                bee.classList.remove('buzzing');
+                showDrawnElements(); 
+            }
+        }
+
+        function showDrawnElements() {
+            drawnElementsContainer.style.display = 'block';
+
+            // Generar corazones
+            for (let i = 0; i < 7; i++) { 
+                const heart = document.createElement('div');
+                heart.classList.add('heart');
+                // --- ✨ MEJORA AÑADIDA ---
+                // Asigna un color aleatorio del array 'colors'
+                heart.classList.add(colors[Math.floor(Math.random() * colors.length)]); 
+                // -------------------------
+                
+                heart.style.left = `${Math.random() * 90}%`;
+                heart.style.top = `${Math.random() * 80}%`;
+                heart.style.setProperty('--delay', `${Math.random() * 0.5}s`); 
+                drawnElementsContainer.appendChild(heart);
+            }
+
+            // Generar tulipanes
+            for (let i = 0; i < 5; i++) { 
+                const tulip = document.createElement('div');
+                tulip.classList.add('tulip');
+                // --- ✨ MEJORA AÑADIDA ---
+                // Asigna un color aleatorio del array 'colors'
+                tulip.classList.add(colors[Math.floor(Math.random() * colors.length)]); 
+                // -------------------------
+                
+                // Crear tallo
+                const stem = document.createElement('div');
+                stem.classList.add('stem');
+                tulip.appendChild(stem);
+
+                // Crear pétalos
+                for(let j = 0; j < 4; j++) {
+                    const petal = document.createElement('div');
+                    petal.classList.add('petal');
+                    tulip.appendChild(petal);
+                }
+
+                tulip.style.left = `${Math.random() * 80}%`;
+                tulip.style.top = `${Math.random() * 50 + 20}%`; 
+                tulip.style.setProperty('--delay', `${0.5 + Math.random() * 0.8}s`); 
+                drawnElementsContainer.appendChild(tulip);
+            }
+        }
+
+    </script>
+
+</body>
+</html>
